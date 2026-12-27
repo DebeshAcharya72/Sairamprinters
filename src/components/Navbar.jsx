@@ -29,7 +29,7 @@ export default function Navbar({ onOpenQuote }) {
         "products",
         "why-choose-us",
         "clients",
-        "projects",
+        // "projects",
         "process",
         "contact",
       ];
@@ -57,7 +57,7 @@ export default function Navbar({ onOpenQuote }) {
     { label: "About Us", href: "#about", id: "about" },
     { label: "Products", href: "#products", id: "products" },
     { label: "Our Clients", href: "#clients", id: "clients" },
-    { label: "Projects", href: "#projects", id: "projects" },
+    // { label: "Projects", href: "#projects", id: "projects" },
     { label: "Contact", href: "#contact", id: "contact" },
   ];
 

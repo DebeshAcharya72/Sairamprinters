@@ -1,11 +1,11 @@
-import React from 'react';
-import { ArrowRight, ChevronRight, Check, Sparkles } from 'lucide-react';
-import SectionHeading from './SectionHeading';
-import { productsData } from '../data/products';
+import React from "react";
+import { ArrowRight, ChevronRight, Check, Sparkles } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import { productsData } from "../data/products";
 
 export default function Products({ onSelectProduct, onOpenQuote }) {
   return (
-    <section id="products" className="py-20 lg:py-28 bg-warm-bg relative">
+    <section id="products" className="py-20 lg:py-21 bg-warm-bg relative">
       {/* Subtle blueprint grid pattern */}
       <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
 
@@ -15,16 +15,16 @@ export default function Products({ onSelectProduct, onOpenQuote }) {
           eyebrow="OUR PRODUCTS"
           heading="Safety Signage for Every Need"
           description="Reliable, high-visibility signage engineered for demanding industrial environments."
-          alignment="left"
-          action={
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-safety-orange hover:text-safety-deep group"
-            >
-              <span>View All Products in Action</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-          }
+          // alignment="left"
+          // action={
+          //   <a
+          //     href="#projects"
+          //     className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-safety-orange hover:text-safety-deep group"
+          //   >
+          //     <span>View All Products in Action</span>
+          //     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          //   </a>
+          // }
         />
 
         {/* 4 Product Cards in Responsive Grid */}
@@ -46,7 +46,7 @@ export default function Products({ onSelectProduct, onOpenQuote }) {
                   />
                   {/* Subtle dark gradient scrim */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  
+
                   {/* Modern Floating Badge */}
                   <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-charcoal text-[11px] font-bold px-2.5 py-1 rounded shadow-sm border border-gray-100/80">
                     {product.badge}
@@ -68,8 +68,11 @@ export default function Products({ onSelectProduct, onOpenQuote }) {
                   {/* Minimal Substrate Pills */}
                   <div className="flex flex-wrap gap-1.5 pt-2 border-t border-gray-100">
                     {product.specs.slice(0, 2).map((s, idx) => (
-                      <span key={idx} className="text-[10px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
-                        {s.label}: {s.value.split(',')[0]}
+                      <span
+                        key={idx}
+                        className="text-[10px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded"
+                      >
+                        {s.label}: {s.value.split(",")[0]}
                       </span>
                     ))}
                   </div>
@@ -100,7 +103,8 @@ export default function Products({ onSelectProduct, onOpenQuote }) {
                 Need Custom Sizes, Specific Languages, or Plant Standard Colors?
               </h4>
               <p className="text-xs sm:text-sm text-muted mt-0.5">
-                We manufacture bespoke industrial signage according to your site engineering blueprints and IS/OSHA standards.
+                We manufacture bespoke industrial signage according to your site
+                engineering blueprints and IS/OSHA standards.
               </p>
             </div>
           </div>
@@ -112,7 +116,6 @@ export default function Products({ onSelectProduct, onOpenQuote }) {
             Request Custom Quotation
           </button>
         </div>
-
       </div>
     </section>
   );

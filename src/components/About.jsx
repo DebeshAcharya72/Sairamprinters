@@ -1,21 +1,31 @@
-import React, { useState, useEffect } from 'react';
-import { Award, Layers, Clock, CheckCircle2, ChevronRight, X, ShieldAlert, Sparkles, Building2 } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import React, { useState, useEffect } from "react";
+import {
+  Award,
+  Layers,
+  Clock,
+  CheckCircle2,
+  ChevronRight,
+  X,
+  ShieldAlert,
+  Sparkles,
+  Building2,
+} from "lucide-react";
+import { siteConfig } from "../data/siteConfig";
 
 export default function About({ onOpenQuote }) {
   const [showDetailModal, setShowDetailModal] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setShowDetailModal(false);
+      if (e.key === "Escape") setShowDetailModal(false);
     };
     if (showDetailModal) {
-      window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener("keydown", handleKeyDown);
       const prev = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       return () => {
-        window.removeEventListener('keydown', handleKeyDown);
-        document.body.style.overflow = prev || '';
+        window.removeEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = prev || "";
       };
     }
   }, [showDetailModal]);
@@ -24,30 +34,29 @@ export default function About({ onOpenQuote }) {
     {
       icon: Award,
       title: "Trusted by Leading Industries",
-      desc: "Preferred signage fabrication vendor for heavy manufacturing, mining setups, and integrated steel complexes across eastern India."
+      desc: "Preferred signage fabrication vendor for heavy manufacturing, mining setups, and integrated steel complexes across eastern India.",
     },
     {
       icon: Layers,
       title: "Customized Solutions",
-      desc: "Tailor-made dimensions, multi-substrate choices (ACP, retro-reflective, MS), and multilingual safety content adapted to site requirements."
+      desc: "Tailor-made dimensions, multi-substrate choices (ACP, retro-reflective, MS), and multilingual safety content adapted to site requirements.",
     },
     {
       icon: Clock,
       title: "On-Time Delivery",
-      desc: "Dedicated fabrication schedules ensuring stringent shutdown deadlines and critical plant commissionings are met without delay."
-    }
+      desc: "Dedicated fabrication schedules ensuring stringent shutdown deadlines and critical plant commissionings are met without delay.",
+    },
   ];
 
   return (
     <section id="about" className="py-20 lg:py-28 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
           {/* Left Column: Industrial Photography */}
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-industrial border border-gray-100 group">
               <img
-                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
+                src="images/safety.png"
                 alt="Industrial safety signage installation inside modern fabrication plant"
                 className="w-full h-[380px] sm:h-[460px] lg:h-[500px] object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
                 loading="lazy"
@@ -86,7 +95,6 @@ export default function About({ onOpenQuote }) {
 
           {/* Right Column: Narrative & Feature Highlights */}
           <div className="lg:col-span-6 flex flex-col items-start">
-            
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-3.5 bg-safety-orange/10 text-safety-orange border border-safety-orange/20">
               <span className="w-1.5 h-1.5 rounded-full bg-safety-orange"></span>
@@ -100,7 +108,10 @@ export default function About({ onOpenQuote }) {
 
             {/* Description */}
             <p className="text-base sm:text-lg text-muted leading-relaxed mb-8">
-              Sairam Printer is a trusted manufacturer and supplier of safety boards, signage and industrial printing solutions. We serve major steel plants, mines and heavy industries with durable, high-visibility and customized signage solutions.
+              Sairam Printer is a trusted manufacturer and supplier of safety
+              boards, signage and industrial printing solutions. We serve major
+              steel plants, mines and heavy industries with durable,
+              high-visibility and customized signage solutions.
             </p>
 
             {/* Three Feature Highlights with Minimal Orange Line Icons */}
@@ -108,8 +119,8 @@ export default function About({ onOpenQuote }) {
               {features.map((item, index) => {
                 const IconComponent = item.icon;
                 return (
-                  <div 
-                    key={index} 
+                  <div
+                    key={index}
                     className="flex items-start gap-4 p-3.5 rounded-xl bg-gray-50/80 hover:bg-warm-bg/60 transition-colors duration-200 border border-gray-100 hover:border-safety-orange/30 group"
                   >
                     <div className="w-10 h-10 rounded-lg bg-white shadow-2xs border border-gray-200 group-hover:border-safety-orange/40 text-safety-orange flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -147,19 +158,17 @@ export default function About({ onOpenQuote }) {
                 <span>Request Plant Assessment</span>
               </button>
             </div>
-
           </div>
-
         </div>
       </div>
 
       {/* Know More Modal with Clean Backdrop & Scroll Safety */}
       {showDetailModal && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm"
           onClick={() => setShowDetailModal(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
@@ -176,8 +185,12 @@ export default function About({ onOpenQuote }) {
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-xl font-bold font-heading text-charcoal">About Sairam Printer</h3>
-                <p className="text-xs text-muted">Specialized Industrial Manufacturing & Printing</p>
+                <h3 className="text-xl font-bold font-heading text-charcoal">
+                  About Sairam Printer
+                </h3>
+                <p className="text-xs text-muted">
+                  Specialized Industrial Manufacturing & Printing
+                </p>
               </div>
             </div>
 
@@ -185,16 +198,21 @@ export default function About({ onOpenQuote }) {
               {siteConfig.brand.description}
             </p>
 
-            <h4 className="text-xs font-bold text-charcoal uppercase tracking-wider mb-3">Our Core Industrial Capabilities:</h4>
+            <h4 className="text-xs font-bold text-charcoal uppercase tracking-wider mb-3">
+              Our Core Industrial Capabilities:
+            </h4>
             <div className="space-y-2.5 mb-6">
               {[
                 "Direct flatbed UV printing on aluminum composite panels (ACP)",
                 "Class 1 and Class 2 retro-reflective signage conforming to road & factory norms",
                 "Mild Steel structural frame fabrication with dual anti-corrosive primer",
                 "High-volume flex banners with double-stitched perimeter reinforcement",
-                "Hazard identification and color coding conforming to IS & OSHA codes"
+                "Hazard identification and color coding conforming to IS & OSHA codes",
               ].map((item, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-industrial-grey p-2 rounded bg-gray-50">
+                <div
+                  key={i}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-industrial-grey p-2 rounded bg-gray-50"
+                >
                   <CheckCircle2 className="w-4 h-4 text-safety-orange flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
