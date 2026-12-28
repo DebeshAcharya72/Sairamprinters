@@ -1,33 +1,36 @@
-import React from 'react';
-import { CloudSun, Sliders, Sparkles, Truck } from 'lucide-react';
-import SectionHeading from './SectionHeading';
+import React from "react";
+import { CloudSun, Sliders, Sparkles, Truck } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 export default function WhyChooseUs() {
   const features = [
     {
       icon: CloudSun,
       title: "Built for Industrial Conditions",
-      desc: "Weather-resistant materials and durable printing engineered for demanding manufacturing, mining, and outdoor environments."
+      desc: "Weather-resistant materials and durable printing engineered for demanding manufacturing, mining, and outdoor environments.",
     },
     {
       icon: Sliders,
       title: "Custom Manufacturing",
-      desc: "Signage designed to match individual plant layouts, specific safety standards, multilingual texts, and site requirements."
+      desc: "Signage designed to match individual plant layouts, specific safety standards, multilingual texts, and site requirements.",
     },
     {
       icon: Sparkles,
       title: "Quality-Focused Production",
-      desc: "Careful attention to visual contrast, high-durability substrates, crisp finishing, and day/night readability."
+      desc: "Careful attention to visual contrast, high-durability substrates, crisp finishing, and day/night readability.",
     },
     {
       icon: Truck,
       title: "Reliable Delivery & Installation",
-      desc: "Coordinated pan-India supply and on-site installation support aligned with your plant schedule and safety standards."
-    }
+      desc: "Coordinated pan-India supply and on-site installation support aligned with your plant schedule and safety standards.",
+    },
   ];
 
   return (
-    <section id="why-choose-us" className="py-20 lg:py-28 bg-light-grey relative">
+    <section
+      id="why-choose-us"
+      className="py-20 lg:py-20 bg-light-grey relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="OUR ADVANTAGE"
